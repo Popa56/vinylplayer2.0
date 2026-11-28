@@ -17,10 +17,11 @@ android {
 
     buildTypes {
         release {
-            // оптимизированная сборка: R8 сжимает и ускоряет код, лишние ресурсы удаляются
             isMinifyEnabled = true
             isShrinkResources = true
-            proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"))
+            proguardFiles(
+                getDefaultProguardFile("proguard-android-optimize.txt")
+            )
             signingConfig = signingConfigs.getByName("debug")
         }
     }
@@ -29,20 +30,23 @@ android {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
     }
+
     kotlinOptions {
         jvmTarget = "17"
-        // «строгий пропуск» перекомпозиции: Compose пропускает элементы, у которых ничего не изменилось
-        freeCompilerArgs += listOf(
-            "-P",
-            "plugin:androidx.compose.compiler.plugins.kotlin:experimentalStrongSkippingMode=true"
-        )
     }
-    buildFeatures { compose = true }
-    composeOptions { kotlinCompilerExtensionVersion = "1.5.14" }
+
+    buildFeatures {
+        compose = true
+    }
+
+    composeOptions {
+        kotlinCompilerExtensionVersion = "1.5.14"
+    }
 }
 
 dependencies {
     val bom = platform("androidx.compose:compose-bom:2024.09.00")
+
     implementation(bom)
     implementation("androidx.compose.ui:ui")
     implementation("androidx.compose.material3:material3")
