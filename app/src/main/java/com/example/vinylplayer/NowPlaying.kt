@@ -184,13 +184,16 @@ import androidx.compose.runtime.mutableStateMapOf
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.graphics.luminance
 import kotlin.math.exp
+import androidx.compose.ui.draw.drawWithCache
+import androidx.compose.runtime.Immutable
+import androidx.compose.runtime.Stable
 
 // Кабинка прослушивания: проигрыватель с конвертом, иглой, перемоткой и режимами
 @Composable
 fun NowPlaying(
     track: Track, file: File, version: Int,
     isPlaying: Boolean, waiting: Boolean, reversing: Boolean,
-    position: Long, duration: Long, albumDurs: List<Long>, trackIdx: Int,
+    positionOf: () -> Long, durationOf: () -> Long, albumDurs: List<Long>, trackIdx: Int,
     tint: Color, labelColor: Color, discColor: Color, vinylStyleIdx: Int,
     manual: Boolean, recordOut: Boolean,
     isFav: Boolean, shuffleOn: Boolean, repeatMode: Int,
@@ -201,6 +204,9 @@ fun NowPlaying(
     onSeek: (Long) -> Unit, onPulled: () -> Unit, onRecordOut: (Boolean) -> Unit,
     onScratch: (Long) -> Unit, onNeedleLift: () -> Unit, onNeedleDrop: (Float) -> Unit
 ) {
+    // позиция читается здесь, поэтому 4 раза в секунду перерисовывается только кабинка, а не всё приложение
+    val position = positionOf()
+    val duration = durationOf()
     var dragValue by remember { mutableStateOf<Float?>(null) }
     var vinylMenu by remember { mutableStateOf(false) }
     val progress = (dragValue ?: if (duration > 0) position.toFloat() / duration else 0f).coerceIn(0f, 1f)
