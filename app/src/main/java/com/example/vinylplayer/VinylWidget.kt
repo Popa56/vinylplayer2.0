@@ -3,6 +3,7 @@ package com.example.vinylplayer
 import android.Manifest
 import android.annotation.SuppressLint
 import android.app.PendingIntent
+import android.graphics.Bitmap
 import android.content.Context
 import android.content.Intent
 import android.content.SharedPreferences
